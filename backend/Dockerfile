@@ -18,4 +18,4 @@ COPY . .
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "[ -d vendor ] || composer install --no-interaction --prefer-dist && mkdir -p runtime && php yii migrate --interactive=0 && php -S 0.0.0.0:8080 -t web web/index.php"]
+CMD ["sh", "-c", "[ -d vendor ] || composer install --no-interaction --prefer-dist && mkdir -p runtime && php yii migrate --interactive=0 && ./vendor/bin/openapi controllers forms -o web/openapi.yaml && php -S 0.0.0.0:8080 -t web"]

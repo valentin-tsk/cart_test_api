@@ -17,6 +17,10 @@ return [
             CartCalculator::class => CartCalculator::class,
         ],
     ],
+    'aliases' => [
+        '@bower' => '@vendor/bower-asset',
+        '@npm'   => '@vendor/npm-asset',
+    ],
     'components' => [
         'db' => require __DIR__ . '/db.php',
         'request' => [
@@ -40,6 +44,8 @@ return [
             'showScriptName' => false,
             'rules' => [
                 'GET api/catalog' => 'api/catalog',
+                'GET api/swagger' => 'swagger/index',
+                'GET api/json-schema' => 'swagger/json-schema',
                 'POST api/cart/calculate' => 'api/calculate',
             ],
         ],

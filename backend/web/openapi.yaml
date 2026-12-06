@@ -1,0 +1,57 @@
+openapi: 3.1.0
+info:
+  title: 'Cart Calculator API'
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost:8080'
+    description: 'Local API'
+paths:
+  /api/catalog:
+    get:
+      tags:
+        - Catalog
+      summary: 'Получить каталог товаров, промокоды и настройки'
+      operationId: 1bab2716c68cc127a107e8fe4f8b459e
+      responses:
+        '200':
+          description: 'Список товаров и настроек'
+  /api/cart/calculate:
+    post:
+      tags:
+        - Cart
+      summary: 'Рассчитать стоимость корзины'
+      operationId: c9af0f1443241d640844440366ea060f
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items:
+                  type: array
+                  items: { type: object, properties: { product_id: { type: string, example: whey_1kg }, quantity: { type: integer, example: 1 } } }
+                is_registered:
+                  type: boolean
+                  example: true
+                promocode:
+                  type: [string, 'null']
+                  example: WINTER10
+                delivery_type:
+                  type: string
+                  enum: [standard, express]
+              required:
+                - items
+        required: true
+      responses:
+        '200':
+          description: 'Успешный расчёт корзины'
+        '422':
+          description: 'Ошибка валидации или бизнес-правил'
+tags:
+  -
+    name: Catalog
+    description: Catalog
+  -
+    name: Cart
+    description: Cart
