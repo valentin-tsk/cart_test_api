@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use app\services\CartCalculator;
-use app\services\CatalogRepository;
 use yii\web\JsonParser;
+use yii\web\JsonResponseFormatter;
 use yii\web\Response;
 
 return [
@@ -14,13 +14,11 @@ return [
     'language' => 'ru-RU',
     'container' => [
         'singletons' => [
-            CatalogRepository::class => static fn() => new CatalogRepository(
-                dirname(__DIR__) . '/data/catalog.json'
-            ),
             CartCalculator::class => CartCalculator::class,
         ],
     ],
     'components' => [
+        'db' => require __DIR__ . '/db.php',
         'request' => [
             'enableCookieValidation' => false,
             'enableCsrfValidation' => false,
@@ -31,7 +29,7 @@ return [
         'response' => [
             'formatters' => [
                 Response::FORMAT_JSON => [
-                    'class' => \yii\web\JsonResponseFormatter::class,
+                    'class' => JsonResponseFormatter::class,
                     'prettyPrint' => YII_DEBUG,
                     'encodeOptions' => JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,
                 ],
@@ -41,7 +39,6 @@ return [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
-                'GET /' => 'site/index',
                 'GET api/catalog' => 'api/catalog',
                 'POST api/cart/calculate' => 'api/calculate',
             ],
