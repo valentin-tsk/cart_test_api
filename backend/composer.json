@@ -1,0 +1,28 @@
+{
+  "name": "test-task/yii2-cart-service",
+  "description": "E-commerce cart calculation service on Yii2",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "yiisoft/yii2": "~2.0.51"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "app\\": ""
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "yiisoft/yii2-composer": true
+    }
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://asset-packagist.org"
+    }
+  ]
+}
